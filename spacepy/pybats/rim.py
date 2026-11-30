@@ -716,10 +716,13 @@ class Iono(PbData):
 
         if dofill:
             # Plot filled contours.
-            cont = ax.tricontourf(glon.flatten(), glat.flatten(),
-                                  self[varname].flatten(), levs, norm=crange,
-                                  cmap=cmap, transform=ccrs.PlateCarree(),
-                                  **kwargs)
+            cont = ax.scatter(glon, glat, c=self[varname], vmin=vmin,
+                              vmax=vmax, transform=ccrs.PlateCarree(),
+                              cmap=cmap, **kwargs)
+            # cont = ax.tricontourf(glon.flatten(), glat.flatten(),
+            #                       self[varname].flatten(), levs, norm=crange,
+            #                       cmap=cmap, transform=ccrs.PlateCarree(),
+            #                       **kwargs)
         elif not dolines:
             # Plot unfilled contours WITHOUT monochrome lines.
             cnt2 = ax.tricontour(glon.flatten(), glat.flatten(),
